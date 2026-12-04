@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bildsök – skanna och testa</title>
+
+<style>
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    height: 100%;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #122336;
+    color: #ffffff;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    gap: 10px;
+}
+
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex: 0 0 auto;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(1.2rem, 3vw, 2.2rem);
+}
+
+.close-button {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #174d75;
+    background: #e7f2fa;
+    cursor: pointer;
+}
+
+.close-button:focus-visible {
+    outline: 4px solid #f1c644;
+    outline-offset: 3px;
+}
+
+.steps {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #1d3a57;
+    border: 2px solid #3b6a94;
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: clamp(1rem, 2vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.step-num {
+    flex: 0 0 auto;
+    width: 2.2em;
+    height: 2.2em;
+    border-radius: 50%;
+    background: #f1c644;
+    color: #122336;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 760px) {
+    .steps { grid-template-columns: 1fr; }
+}
+
+.grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    gap: clamp(28px, 6vmin, 80px);
+    padding: clamp(8px, 2vmin, 24px);
+}
+
+.cell {
+    min-height: 0;
+    min-width: 0;
+    background: #ffffff;
+    border-radius: 18px;
+    color: #174d75;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px;
+}
+
+.qr-box {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qr-box canvas,
+.qr-box img {
+    display: block;
+}
+
+.label {
+    flex: 0 0 auto;
+    font-size: clamp(1.2rem, 3vw, 2.2rem);
+    font-weight: 800;
+}
+</style>
+</head>
+
+<body>
+
+<div class="top">
+    <h1>📱 Skanna med kameran och testa bildsök</h1>
+    <button class="close-button" onclick="window.close()">Stäng</button>
+</div>
+
+<div class="steps">
+    <div class="step"><span class="step-num">1</span><span>📷 Skanna en QR-kod med telefonens kamera.</span></div>
+    <div class="step"><span class="step-num">2</span><span>👆 Håll fingret på bilden. Tryck på "Spara bild".</span></div>
+    <div class="step"><span class="step-num">3</span><span>🔍 Öppna Google Bilder. Tryck på kameran. Välj bilden.</span></div>
+</div>
+
+<div id="grid" class="grid"></div>
+
+<!-- Bibliotek som ritar QR-koderna. Kräver internet. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+/* ---------- LÄGG IN DINA LÄNKAR HÄR ----------
+   Klistra in en länk mellan citattecknen för varje bild.
+   Rader som är tomma ("") visas inte på sidan. */
+
+const LINKS = [
+    "https://akamai.vgc.no/v2/images/1513766c-a006-4cc2-92bf-11dc4f9f9de3?format=auto&w=580&s=21adb91c479425dcb560052bef75343b6bd235cc",
+    "https://piktochart.com/wp-content/uploads/2023/11/paris-garbage-viral-ai-images.jpg",
+    "https://i.pinimg.com/736x/63/3a/28/633a28d68c7ad3f1b5775526f5e09983.jpg",
+    "https://www.aftonbladet.se/sportbladet/a/QMrb9x/eiffeltornet-andras-for-evigt-efter-os"
+];
+
+/* ------------------------------------------- */
+
+const grid = document.getElementById("grid");
+
+const items = LINKS
+    .map((url, index) => ({ url: url.trim(), number: index + 1 }))
+    .filter(item => item.url.length > 0);
+
+function layout() {
+    const n = items.length;
+    const cols = n <= 1 ? 1 : 2;
+    const rows = Math.max(1, Math.ceil(n / 2));
+    grid.style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 1fr))";
+    grid.style.gridTemplateRows = "repeat(" + rows + ", minmax(0, 1fr))";
+}
+
+function draw() {
+    grid.innerHTML = "";
+    layout();
+
+    if (items.length === 0) {
+        grid.innerHTML = '<p style="font-size:1.5rem">Inga länkar inlagda ännu.</p>';
+        return;
+    }
+
+    items.forEach(item => {
+        const cell = document.createElement("div");
+        cell.className = "cell";
+
+        const box = document.createElement("div");
+        box.className = "qr-box";
+
+        const label = document.createElement("div");
+        label.className = "label";
+        label.textContent = "Bild " + item.number;
+
+        cell.appendChild(box);
+        cell.appendChild(label);
+        grid.appendChild(cell);
+
+        item.box = box;
+    });
+
+    // Rita när cellerna har fått sin storlek
+    requestAnimationFrame(() => {
+        items.forEach(item => {
+            const w = item.box.clientWidth;
+            const h = item.box.clientHeight;
+            const size = Math.max(120, Math.floor(Math.min(w, h)) - 8);
+
+            item.box.innerHTML = "";
+
+            if (typeof QRCode === "undefined") {
+                item.box.textContent = "QR-biblioteket kunde inte laddas. Kolla internetanslutningen.";
+                return;
+            }
+
+            new QRCode(item.box, {
+                text: item.url,
+                width: size,
+                height: size,
+                colorDark: "#000000",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.L
+            });
+        });
+    });
+}
+
+let resizeTimer = null;
+window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(draw, 200);
+});
+
+window.addEventListener("load", draw);
+</script>
+
+</body>
+</html>
