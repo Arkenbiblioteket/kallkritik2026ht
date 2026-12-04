@@ -698,7 +698,8 @@ a.secondary-button {
         <a class="main-button" href="https://www.svt.se/special/kan-du-skilja-pa-en-ai-video-och-en-riktig/"
            target="_blank" rel="noopener noreferrer">Starta SVT:s quiz</a>
         <p class="small-note">Quizet öppnas i en ny flik. Stäng fliken när ni är klara, så kommer ni tillbaka hit.</p>
-        <button class="secondary-button" onclick="showPracticePage()"         <button class="main-button" onclick="showSummaryPage()">Vidare till sammanfattningen →</button>← Tillbaka till övningarna</button>
+        <button class="main-button" onclick="showSummaryPage()">Vidare till sammanfattningen →</button>
+        <button class="secondary-button" onclick="showPracticePage()">← Tillbaka till övningarna</button>
         <button class="secondary-button" onclick="restartQuiz()">Spela igen</button>
     </section>
     <section id="summaryScreen" class="hidden">
@@ -1187,6 +1188,9 @@ function showPracticePage() {
 
 function showGuessPage() {
     showScreen("guessScreen");
+}
+function showSummaryPage() {
+    showScreen("summaryScreen");
 }
 
 /* ---------- Fyrverkeri ---------- */
