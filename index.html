@@ -920,7 +920,7 @@ function startGame() {
 function showQuestion() {
     answered = false;
     const q = questions[currentQuestion];
-
+    document.getElementById("gameScreen").classList.remove("answered");
     document.getElementById("progressText").textContent =
         "Fråga " + (currentQuestion + 1) + " av " + questions.length;
 
@@ -1004,6 +1004,7 @@ function answer(selectedIndex) {
     if (answered) return;
 
     answered = true;
+    document.getElementById("gameScreen").classList.add("answered");
     const q = questions[currentQuestion];
     const isCorrect = selectedIndex === q.correct;
 
@@ -1103,8 +1104,7 @@ function answer(selectedIndex) {
     feedback.classList.remove("hidden");
     result.setAttribute("tabindex", "-1");
     result.focus({ preventScroll: true });
-    feedback.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
+  }
 
 function nextQuestion() {
     if (!answered) return;
