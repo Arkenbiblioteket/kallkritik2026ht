@@ -787,18 +787,7 @@ const questions = [
             "Google har kollat att allt är sant."
         ],
         correct: 1,
-        explanation: `Google visar många sidor. Vissa är annonser från blufföretag och vissa har fel information. Det första svaret är inte alltid det bästa.`
-    },
-    {
-        question: "Kan du alltid lita på svaret från en AI-chatt?",
-        image: "ai.jpg",
-        options: [
-            "Ja, AI vet alltid bäst.",
-            "Ja, om svaret låter säkert.",
-            "Nej, AI kan hitta på saker."
-        ],
-        correct: 2,
-        explanation: `AI kan låta säker, även när den har fel. Den kan hitta på saker eller ge svar som inte stämmer eller missförstå din fråga. AI kan också ha fördomar och ge orättvisa svar. Tro därför inte på allt du får veta. Kolla viktiga saker på flera sidor som du litar på eller fråga någon vuxen. `
+        explanation: `Google visar många sidor. Vissa är annonser som företag betalat för och behöver inte vara de bästa. Ofta kommer också ett AI-svar först. Det första svaret är alltså inte alltid det bästa.`
     },
     {
         question: "Någon lägger ut en bild på dig på nätet. Går det alltid att ta bort bilden helt?",
@@ -810,6 +799,17 @@ const questions = [
         ],
         correct: 1,
         explanation: `En bild kan sparas och delas vidare på några sekunder. Tänk efter innan du lägger ut en bild, och fråga alltid först om du vill lägga ut en bild på någon annan. Om du blir upprörd över en bild, berätta för en vuxen.`
+    },
+    {
+        question: "Kan du alltid lita på svaret från en AI-chatt?",
+        image: "ai.jpg",
+        options: [
+            "Ja, AI vet alltid bäst.",
+            "Ja, om svaret låter säkert.",
+            "Nej, AI kan hitta på saker."
+        ],
+        correct: 2,
+        explanation: `AI kan låta säker, även när den har fel. Den kan hitta på saker eller ge svar som inte stämmer eller missförstå din fråga. AI kan också ha fördomar och ge orättvisa svar. Tro därför inte på allt du får veta. Kolla viktiga saker på flera sidor som du litar på eller fråga någon vuxen. `
     },
     {
         question: "Du ser en chockerande nyhet på sociala medier. Vad gör du först?",
@@ -845,6 +845,17 @@ const questions = [
         explanation: `Idag kan AI härma en röst. Bluffare har ofta bråttom och vill ha pengar snabbt. Men du ska inte stressa. Lägg på och ring numret du redan har och kolla om det verkligen var kompisen som ringde.`
     },
     {
+        question: "Du hittar en webbutik där en populär mobil kostar hälften så mycket som överallt annars. Vad gör du?",
+        image: "mobil.jpg",
+        options: [
+            "Jag beställer direkt. Det här är en bra affär!",
+            "Jag kollar upp vad andra säger om butiken innan jag köper.",
+            "Jag köper om sidan ser snygg och pålitlig ut."
+        ],
+        correct: 1,
+        explanation: `Falska webbutiker kan se proffsiga ut men skickar dig en vara med sämre kvalitet än lovat, eller ingen vara alls. Ett pris som är alldeles för lågt är en varningssignal. Kolla vad andra säger om butiken och fråga en vuxen innan du betalar.`
+    },
+    {
         question: "På Tiktok ser du en bild på en haj på en översvämmad gata. Hur kollar du om den är äkta?",
 
         image: `
@@ -862,19 +873,8 @@ const questions = [
         correct: 0,
 
         explanation: `En bildsökning kan visa var bilden kommer ifrån och om den är gammal, ändrad eller skapad av AI. Skulle bilden vara riktigt kommer bildsökningen ge dig länkar till seriösa tidningar`
-    },
-    {
-        question: "Du hittar en webbutik där en populär mobil kostar hälften så mycket som överallt annars. Vad gör du?",
-        image: "mobil.jpg",
-        options: [
-            "Jag beställer direkt. Det här är en bra affär!",
-            "Jag kollar upp vad andra säger om butiken innan jag köper.",
-            "Jag köper om sidan ser snygg och pålitlig ut."
-        ],
-        correct: 1,
-        explanation: `Falska webbutiker kan se proffsiga ut men skickar dig en vara med sämre kvalitet än lovat, eller ingen vara alls. Ett pris som är alldeles för lågt är en varningssignal. Kolla vad andra säger om butiken och fråga en vuxen innan du betalar.`
-    }
-];
+        }
+   ];
 
 // Sätt PLAY_BOO till true om buande ska spelas (bu.wav) efter fel svar
 const PLAY_BOO = true;
